@@ -356,16 +356,16 @@ dialog::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(6px)}
         <div class="row">
           <button class="btn btn-gold" id="copyBtn" data-i18n="copyBtn">複製訊息</button>
           <a class="btn" id="mailBtn" href="#" data-i18n="mailBtn">用 Email 寄出</a>
-          <button class="btn" id="lineBtn" data-i18n="lineBtn">用 LINE 詢問（說明）</button>
+          <button class="btn" id="lineBtn" data-i18n="lineBtn">用 LINE 詢問</button>
         </div>
-        <p class="note" id="lineHint" style="display:none" data-i18n="lineHint">請先複製訊息，再貼到工坊粉專私訊或 LINE 傳送即可。</p>
+        <p class="note" id="lineHint" data-i18n="lineHint">加入好友後，把複製好的訊息貼上送出即可。LINE ID：0928650251</p>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer><div class="wrap"><div><b class="serif" style="color:#fff;font-size:16px;letter-spacing:.15em" data-i18n="brand">札木工坊</b><br><span data-i18n="foot1">林進昌木雕 ・ 苗栗三義 ・ 臺灣工藝之家工藝師</span></div><div><span data-i18n="foot3">作品詢價請用上方表單組訊息寄出</span><br><span data-i18n="foot4">參觀工坊請先預約 ・ © 札木工坊</span></div></div></footer>
+<footer><div class="wrap"><div><b class="serif" style="color:#fff;font-size:16px;letter-spacing:.15em" data-i18n="brand">札木工坊</b><br><span data-i18n="foot1">林進昌木雕 ・ 苗栗三義 ・ 臺灣工藝之家工藝師</span></div><div><span data-i18n="foot3">作品詢價請用上方表單組訊息寄出</span><br><span>LINE ID：0928650251 ・ a0928650251@gmail.com</span><br><span data-i18n="foot4">參觀工坊請先預約 ・ © 札木工坊</span></div></div></footer>
 
 <dialog id="dlg"><div class="modal" style="position:relative"><button class="close" id="closeDlg" aria-label="Close">×</button><div class="modal-grid"><div class="mimgwrap"><img id="mImg" alt=""></div><div class="modal-body"><span class="tag" id="mTag"></span><span class="tag sold" id="mSold" style="display:none"></span><h3 id="mTitle"></h3><span class="gloss" id="mGloss"></span><p id="mStory"></p><p id="mMeta" style="color:var(--gold2)"></p><div class="thumbs" id="mThumbs"></div><div class="row"><button class="btn btn-gold" id="mInquiry"></button><button class="btn" id="mClose2"></button></div></div></div></div></dialog>
 <div class="toast" id="toast"></div>
@@ -403,8 +403,8 @@ whoH3:"什麼人會來訂製？",who1t:"肖像訂製",who1:"——為父母、�
 flowH3:"流程",flowP:"① 填右表組訊息 → ② 寄出後工坊回覆實品照與報價 → ③ LINE 細談尺寸／材質／交期 → ④ 預約到三義工坊看實品再決定。不用先付錢才能問，放心詢問。",
 locP:"工坊：苗栗縣三義鄉（木雕之鄉）・參觀請先預約",
 formH3:"幫我組一段詢價訊息",qTypeL:"我想詢問的類型",qWorkL:"感興趣的作品（可從作品區點選自動帶入）",qWorkPh:"例如：太極張三豐",qSizeL:"希望的作品尺寸（選填，方便工坊推薦）",qNoteL:"你的稱呼與想補充的話",qNotePh:"例如：我是王先生，想為父親 80 大壽訂製一尊肖像，希望趕在明年 3 月前完成…",
-previewL:"產生的訊息預覽",copyBtn:"複製訊息",mailBtn:"用 Email 寄出",lineBtn:"用 LINE 詢問（說明）",
-lineHint:"請先複製訊息，再貼到工坊粉專私訊或 LINE 傳送即可。",
+previewL:"產生的訊息預覽",copyBtn:"複製訊息",mailBtn:"用 Email 寄出",lineBtn:"用 LINE 詢問",
+lineHint:"加入好友後，把複製好的訊息貼上送出即可。LINE ID：0928650251",
 foot1:"林進昌木雕 ・ 苗栗三義 ・ 臺灣工藝之家工藝師",foot3:"作品詢價請用上方表單組訊息寄出",foot4:"參觀工坊請先預約 ・ © 札木工坊",
 toast:"已複製，去貼上寄出就可以囉 ✓",mInquiry:"我想詢問這件 →",mClose:"繼續逛",soldTag:"已收藏",
 docTitle:"札木工坊 — 林進昌木雕 | 三義・臺灣工藝之家",
@@ -438,8 +438,8 @@ whoH3:"どのような方が依頼されるのか",who1t:"肖像の制作",who1:
 flowH3:"ご依頼の流れ",flowP:"① 右のフォームで文面を作成 → ② 送信後、工房より実物の写真とお見積りをご返信 → ③ LINE で寸法・素材・納期を相談 → ④ 三義の工房へご予約のうえ実物をご覧いただき、ご判断ください。お問い合わせに費用はかかりません。どうぞお気軽に。",
 locP:"工房：苗栗県三義郷（木彫の郷）・見学は要予約",
 formH3:"お問い合わせ文を作成する",qTypeL:"お問い合わせの種類",qWorkL:"気になる作品（作品欄から自動入力できます）",qWorkPh:"例：太極・張三豊",qSizeL:"ご希望のサイズ（任意）",qNoteL:"お名前と補足のメッセージ",qNotePh:"例：父の傘寿のお祝いに肖像を依頼したいと考えています。来年3月までの完成を希望します…",
-previewL:"作成された文面",copyBtn:"文面をコピー",mailBtn:"メールで送る",lineBtn:"LINEで問い合わせ（案内）",
-lineHint:"まず文面をコピーし、工房のSNSページへのメッセージ、またはLINEにてお送りください。",
+previewL:"作成された文面",copyBtn:"文面をコピー",mailBtn:"メールで送る",lineBtn:"LINEで問い合わせ",
+lineHint:"友だち追加後、コピーした文面を貼り付けて送信してください。LINE ID：0928650251",
 foot1:"林進昌の木彫 ・ 苗栗三義 ・ 台湾工芸之家 工芸家",foot3:"お問い合わせは上記フォームより文面を作成してお送りください",foot4:"見学は要予約 ・ © 札木工坊",
 toast:"コピーしました。貼り付けて送信してください ✓",mInquiry:"この作品について問い合わせる →",mClose:"見続ける",soldTag:"個人蔵",
 docTitle:"札木工坊 — 林進昌の木彫 | 三義・台湾工芸之家",
@@ -473,8 +473,8 @@ whoH3:"Who Commissions a Piece?",who1t:"Portrait commissions",who1:" — a liken
 flowH3:"The Process",flowP:"① Compose your message with the form → ② The workshop replies with photographs of actual pieces and a quotation → ③ Discuss dimensions, materials and schedule over LINE → ④ Book a visit to the Sanyi workshop to see the work in person before deciding. Enquiries cost nothing — please ask freely.",
 locP:"Workshop: Sanyi Township, Miaoli (Taiwan's woodcarving town) — visits by appointment",
 formH3:"Compose My Enquiry",qTypeL:"Type of Enquiry",qWorkL:"Work of Interest (click a work to fill this in)",qWorkPh:"e.g. Zhang Sanfeng, Master of Tai Chi",qSizeL:"Preferred Size (optional)",qNoteL:"Your Name & Message",qNotePh:"e.g. I would like to commission a portrait for my father's 80th birthday, hoping to complete it by next March…",
-previewL:"Message Preview",copyBtn:"Copy Message",mailBtn:"Send by Email",lineBtn:"Ask on LINE (info)",
-lineHint:"Copy the message first, then paste it into a message to the workshop’s page or LINE.",
+previewL:"Message Preview",copyBtn:"Copy Message",mailBtn:"Send by Email",lineBtn:"Ask via LINE",
+lineHint:"After adding the workshop as a friend, paste the copied message and send it. LINE ID: 0928650251",
 foot1:"Woodcarvings by Lin Jin-Chang ・ Sanyi, Miaoli ・ Taiwan Craft House Master",foot3:"Please compose enquiries with the form above",foot4:"Visits by appointment ・ © Zha Mu Workshop",
 toast:"Copied — just paste and send ✓",mInquiry:"Enquire About This Piece →",mClose:"Keep Browsing",soldTag:"Private Collection",
 docTitle:"Zha Mu Workshop — Woodcarvings by Lin Jin-Chang | Sanyi, Taiwan Craft House",
@@ -643,12 +643,12 @@ function updatePreview(){
   lines.push(M.tail);
   const msg=lines.join("\n");
   $("#preview").textContent=msg;
-  $("#mailBtn").href=`mailto:?subject=${encodeURIComponent(M.subject+t)}&body=${encodeURIComponent(msg)}`;
+  $("#mailBtn").href=`mailto:a0928650251@gmail.com?subject=${encodeURIComponent(M.subject+t)}&body=${encodeURIComponent(msg)}`;
   return msg;
 }
 ["qType","qWork","qSize","qNote"].forEach(id=>{document.getElementById(id).addEventListener("input",updatePreview)});
 $("#copyBtn").onclick=async()=>{ try{await navigator.clipboard.writeText(updatePreview())}catch(e){ const ta=document.createElement("textarea");ta.value=updatePreview();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove(); } const t=$("#toast");t.textContent=I18N[LANG].toast;t.style.display="block";setTimeout(()=>t.style.display="none",2600); };
-$("#lineBtn").onclick=()=>{ const h=$("#lineHint");h.style.display=h.style.display==="none"?"block":"none"; };
+$("#lineBtn").onclick=()=>{ window.open("https://line.me/ti/p/~0928650251","_blank"); };
 // ---------- language ----------
 function renderMarquee(){ const w=I18N[LANG].marquee; $("#marquee").innerHTML=(w.concat(w)).map(x=>`<span>${x} <i>✦</i></span>`).join(""); }
 function applyLang(){
