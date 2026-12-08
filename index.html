@@ -267,6 +267,7 @@ dialog::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(6px)}
       <p data-i18n="worksHeadP">兩個系列，四十四件作品。點任一件，看它的故事與不同角度；想收藏或訂製，直接在彈窗裡按「我想詢問這件」。</p>
     </div>
     <div class="filters reveal" id="filters"></div>
+    <div class="filters reveal" id="statusFilters" style="margin-top:10px"></div>
     <div id="seriesA">
       <div class="series-head first reveal">
         <div class="label">SERIES I</div>
@@ -386,7 +387,7 @@ foot1:"林進昌木雕 ・ 苗栗三義 ・ 臺灣工藝之家工藝師",foot3:"
 toast:"已複製，去貼上寄出就可以囉 ✓",mInquiry:"我想詢問這件 →",mClose:"繼續逛",soldTag:"已收藏",
 docTitle:"札木工坊 — 林進昌木雕 | 三義・臺灣工藝之家",
 marquee:["俠客江湖","功夫太極","寫實人物","臺灣工藝之家","三義木雕","手工孤品","傳家之作","一刀入魂"],
-filters:["全部系列","俠客江湖","功夫・太極"],
+filters:["全部系列","俠客江湖","功夫・太極"],statusFilters:["全部狀態","可收藏","已典藏"],
 qTypes:["想典藏現有作品","肖像訂製（家人／長輩）","空間陳設（店面／大廳）","神像／民俗題材","其他"],
 qSizes:["先了解就好","小品（桌面擺設）","中型（約 40–80 cm）","大型（80 cm 以上）","依工坊建議"],
 msg:{hello:"您好，我想詢問札木工坊的作品：",type:"・詢問類型：",work:"・感興趣的作品：",size:"・希望尺寸：",note:"・補充說明：",recommend:"（想請工坊推薦）",tail:"想再請教目前可典藏的實品照片、尺寸與材質，謝謝！",subject:"札木工坊作品詢價 — "}},
@@ -421,7 +422,7 @@ foot1:"林進昌の木彫 ・ 苗栗三義 ・ 台湾工芸之家 工芸家",foo
 toast:"コピーしました。貼り付けて送信してください ✓",mInquiry:"この作品について問い合わせる →",mClose:"見続ける",soldTag:"個人蔵",
 docTitle:"札木工坊 — 林進昌の木彫 | 三義・台湾工芸之家",
 marquee:["侠客江湖","功夫・太極","写実人物","台湾工芸之家","三義木彫","手仕事の孤品","伝家の作","一刀入魂"],
-filters:["全シリーズ","侠客江湖","功夫・太極"],
+filters:["全シリーズ","侠客江湖","功夫・太極"],statusFilters:["すべて","収蔵可能","収蔵済み"],
 qTypes:["既存作品の収蔵","肖像の制作（ご家族・長き人）","空間の設え（店舗・ロビー）","神像・民俗の題材","その他"],
 qSizes:["まずは相談だけ","小品（卓上サイズ）","中型（約40–80cm）","大型（80cm以上）","工房のおすすめで"],
 msg:{hello:"こんにちは。札木工坊の作品についてお問い合わせいたします。",type:"・お問い合わせの種類：",work:"・気になる作品：",size:"・ご希望のサイズ：",note:"・補足：",recommend:"（工房のおすすめを伺いたいです）",tail:"収蔵可能な作品の写真、寸法と素材を教えていただけますでしょうか。よろしくお願いいたします。",subject:"札木工坊 作品についてのお問い合わせ — "}},
@@ -456,7 +457,7 @@ foot1:"Woodcarvings by Lin Jin-Chang ・ Sanyi, Miaoli ・ Taiwan Craft House Ma
 toast:"Copied — just paste and send ✓",mInquiry:"Enquire About This Piece →",mClose:"Keep Browsing",soldTag:"Private Collection",
 docTitle:"Zha Mu Workshop — Woodcarvings by Lin Jin-Chang | Sanyi, Taiwan Craft House",
 marquee:["Heroes of the Jianghu","Kung Fu & Tai Chi","Realist Portraits","Taiwan Craft House","Sanyi Woodcarving","Handmade, One of a Kind","Heirloom Works","One Chisel, One Soul"],
-filters:["All Series","Jianghu Heroes","Kung Fu & Tai Chi"],
+filters:["All Series","Jianghu Heroes","Kung Fu & Tai Chi"],statusFilters:["All","Available","Collected"],
 qTypes:["Collecting an existing work","Portrait commission (family / elder)","Space installation (shop / lobby)","Sacred or folk subject","Other"],
 qSizes:["Just exploring","Small (tabletop)","Medium (approx. 40–80 cm)","Large (over 80 cm)","Workshop's recommendation"],
 msg:{hello:"Hello, I would like to enquire about the works of Zha Mu Workshop:",type:"• Type of enquiry: ",work:"• Work of interest: ",size:"• Preferred size: ",note:"• Additional note: ",recommend:"(please recommend)",tail:"Could you share photographs, dimensions and materials of pieces currently available to collect? Thank you.",subject:"Zha Mu Workshop Enquiry — "}}
@@ -564,22 +565,28 @@ function renderSteps(){
 }
 // ---------- works grid + filters ----------
 let seriesFilter="all";
+let statusFilter="all";
 function glossOf(w){ return LANG==="zh"?"":w[LANG]; }
 function cardHTML(w){
   const g=glossOf(w);
   return `<button class="card" data-id="${w.id}"><span class="ph"><img loading="lazy" src="${w.img}" alt="${w.title}${g?" — "+g:""}"></span><span class="card-body">${w.sold?`<span class="tag sold">${I18N[LANG].soldTag}</span>`:`<span class="tag">${SERIES_LABEL[w.series][LANG]}</span>`}<h3>${w.title}</h3>${g?`<span class="gloss">${g}</span>`:""}<p>${metaOf(w)}</p></span></button>`;
 }
 function renderWorks(){
-  $("#gridA").innerHTML=WORKS_A.map(cardHTML).join("");
-  $("#gridB").innerHTML=WORKS_B.map(cardHTML).join("");
-  $("#seriesA").style.display=(seriesFilter==="all"||seriesFilter==="A")?"":"none";
-  $("#seriesB").style.display=(seriesFilter==="all"||seriesFilter==="B")?"":"none";
+  const okS=w=>statusFilter==="all"||(statusFilter==="sold"? !!w.sold : !w.sold);
+  const lA=WORKS_A.filter(okS), lB=WORKS_B.filter(okS);
+  $("#gridA").innerHTML=lA.map(cardHTML).join("");
+  $("#gridB").innerHTML=lB.map(cardHTML).join("");
+  $("#seriesA").style.display=((seriesFilter==="all"||seriesFilter==="A")&&lA.length)?"":"none";
+  $("#seriesB").style.display=((seriesFilter==="all"||seriesFilter==="B")&&lB.length)?"":"none";
   document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openWork(c.dataset.id));
 }
 function renderFilters(){
   const vals=["all","A","B"];
   $("#filters").innerHTML=I18N[LANG].filters.map((f,i)=>`<button class="fbtn ${vals[i]===seriesFilter?"active":""}" data-v="${vals[i]}">${f}</button>`).join("");
-  document.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{seriesFilter=b.dataset.v;renderFilters();renderWorks()});
+  document.querySelectorAll("#filters .fbtn").forEach(b=>b.onclick=()=>{seriesFilter=b.dataset.v;renderFilters();renderWorks()});
+  const svals=["all","avail","sold"];
+  $("#statusFilters").innerHTML=I18N[LANG].statusFilters.map((f,i)=>`<button class="fbtn ${svals[i]===statusFilter?"active":""}" data-v="${svals[i]}">${f}</button>`).join("");
+  document.querySelectorAll("#statusFilters .fbtn").forEach(b=>b.onclick=()=>{statusFilter=b.dataset.v;renderFilters();renderWorks()});
 }
 // ---------- modal ----------
 let cur=null;
