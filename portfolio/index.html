@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>リン シー（LIN HSI）— AWSクラウドエンジニア</title>
+<meta name="description" content="AWSクラウドエンジニア リン シー（LIN HSI）のポートフォリオ。設計・構築からテストまで一貫対応、AI活用の判断まで責任を持つ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f6f7f9;
+    --surface:#ffffff;
+    --surface-2:#eef0f4;
+    --ink:#151a22;
+    --ink-2:#3d4654;
+    --muted:#68727f;
+    --line:#dde1e8;
+    --accent:#c2610a;
+    --accent-ink:#9a4c06;
+    --accent-soft:#fdf0e2;
+    --navy:#1b2a41;
+    --radius:14px;
+    --max:1020px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117;
+      --surface:#141a22;
+      --surface-2:#1a222d;
+      --ink:#e8ecf1;
+      --ink-2:#c3ccd7;
+      --muted:#8b96a5;
+      --line:#26303d;
+      --accent:#f59e4c;
+      --accent-ink:#f5b06a;
+      --accent-soft:#2a2013;
+      --navy:#dbe6f4;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:var(--max);margin:0 auto;
+    padding:10px 24px;
+    display:flex;align-items:center;gap:20px;
+  }
+  .topnav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+  .topnav a{
+    text-decoration:none;color:var(--ink-2);
+    font-size:13.5px;font-weight:500;
+    padding:8px 10px;border-radius:8px;
+    min-height:36px;display:inline-flex;align-items:center;
+  }
+  .topnav a:hover{background:var(--surface-2);color:var(--ink)}
+  .lang-toggle{
+    display:inline-flex;flex:none;margin-left:auto;
+    border:1px solid var(--line);border-radius:999px;
+    background:var(--surface);padding:3px;gap:2px;
+  }
+  .lang-toggle button{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+    color:var(--muted);padding:7px 16px;border-radius:999px;
+    min-height:36px;min-width:52px;
+    transition:background .15s,color .15s;
+  }
+  .lang-toggle button[aria-pressed="true"]{
+    background:var(--navy);color:var(--bg);
+  }
+  @media (prefers-color-scheme: dark){
+    .lang-toggle button[aria-pressed="true"]{background:var(--accent);color:#171006}
+  }
+  @media (max-width:680px){
+    .topnav{display:none}
+    .topbar-inner{padding:8px 16px}
+  }
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  @media (max-width:680px){.wrap{padding:0 18px}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 8px}
+  .hero-role{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:13px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent-ink);text-transform:uppercase;
+    margin:0 0 18px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .hero-role::before{content:"";width:28px;height:2px;background:var(--accent);flex:none}
+  h1{
+    margin:0;font-size:clamp(40px,7vw,64px);line-height:1.15;
+    font-weight:700;letter-spacing:.01em;color:var(--navy);
+  }
+  h1 .latin{
+    display:block;margin-top:10px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:clamp(15px,2.6vw,19px);font-weight:500;
+    letter-spacing:.42em;color:var(--muted);
+  }
+  .hero-tagline{
+    margin:30px 0 0;max-width:720px;
+    font-size:clamp(18px,3vw,22px);line-height:1.8;font-weight:500;color:var(--ink-2);
+  }
+  .hero-tagline strong{color:var(--ink)}
+
+  .stats{
+    margin:44px 0 0;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface);overflow:hidden;
+  }
+  .stat{padding:22px 22px 18px}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat-value{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:26px;font-weight:600;line-height:1.25;color:var(--navy);
+    white-space:nowrap;
+  }
+  .stat-value .unit{font-size:15px;color:var(--muted);font-weight:500}
+  .stat-label{margin-top:6px;font-size:13px;line-height:1.55;color:var(--muted)}
+  @media (max-width:760px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .stat{padding:18px}
+    .stat-value{font-size:22px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 4px;scroll-margin-top:70px}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+  .section-no{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+    color:var(--accent-ink);letter-spacing:.1em;flex:none;
+  }
+  h2{margin:0;font-size:clamp(24px,4vw,30px);font-weight:700;color:var(--navy);line-height:1.35}
+  .section-sub{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+
+  /* experience cards */
+  .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.exp-grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px 26px 22px;
+  }
+  .card-no{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    letter-spacing:.14em;color:var(--muted);margin-bottom:12px;
+  }
+  .card h3{margin:0 0 12px;font-size:18px;line-height:1.55;font-weight:700;color:var(--ink)}
+  .card p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.85}
+  .card-tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+  .card-tags span{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;
+    color:var(--muted);border:1px solid var(--line);border-radius:6px;
+    padding:3px 8px;background:var(--bg);
+  }
+
+  /* tech stack */
+  .stack{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+  .stack-row{display:flex;gap:18px;align-items:flex-start}
+  .stack-row + .stack-row{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+  .stack-label{
+    flex:none;width:92px;padding-top:5px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    letter-spacing:.12em;color:var(--accent-ink);text-transform:uppercase;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;
+    background:var(--surface-2);color:var(--ink-2);
+    border-radius:999px;padding:6px 14px;line-height:1.5;
+  }
+  @media (max-width:560px){
+    .stack-row{flex-direction:column;gap:10px}
+    .stack-label{width:auto;padding-top:0}
+  }
+
+  /* judgment */
+  .core{
+    background:var(--navy);border-radius:var(--radius);
+    padding:34px 36px;color:#eef2f8;
+  }
+  @media (prefers-color-scheme: dark){
+    .core{background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
+  }
+  .core p{margin:0;font-size:17px;line-height:1.95;font-weight:500}
+  .core .core-quote{
+    margin-top:18px;padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.22);
+    font-size:19px;font-weight:700;line-height:1.7;
+  }
+  @media (prefers-color-scheme: dark){
+    .core .core-quote{border-top-color:var(--line)}
+  }
+  @media (max-width:560px){.core{padding:26px 22px}}
+
+  .judge-list{margin-top:18px;display:grid;gap:18px}
+  .judge{
+    display:grid;grid-template-columns:56px 1fr;gap:20px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;
+  }
+  .judge-no{
+    font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;
+    color:var(--accent);line-height:1.3;
+  }
+  .judge h3{margin:0 0 10px;font-size:17.5px;font-weight:700;line-height:1.55}
+  .judge p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.85}
+  .judge .judge-quote{
+    margin-top:14px;font-weight:700;color:var(--ink);font-size:15.5px;
+  }
+  .judge code{
+    font-family:"IBM Plex Mono",monospace;font-size:.92em;
+    background:var(--surface-2);border-radius:5px;padding:1px 6px;
+  }
+  @media (max-width:560px){
+    .judge{grid-template-columns:1fr;gap:8px;padding:22px}
+    .judge-no{font-size:15px}
+  }
+
+  /* certifications */
+  .cert-list{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+  }
+  .cert{
+    display:flex;align-items:center;gap:16px;
+    padding:17px 24px;
+  }
+  .cert + .cert{border-top:1px solid var(--line)}
+  .cert-name{flex:1;font-size:15.5px;font-weight:500;line-height:1.6;color:var(--ink)}
+  .cert-name .cert-sub{display:block;font-size:13px;color:var(--muted);font-weight:400}
+  .cert-date{
+    flex:none;font-family:"IBM Plex Mono",monospace;
+    font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap;
+  }
+  .badge{
+    flex:none;font-size:12px;font-weight:700;
+    color:var(--accent-ink);background:var(--accent-soft);
+    border-radius:999px;padding:4px 12px;white-space:nowrap;line-height:1.6;
+  }
+  @media (max-width:560px){
+    .cert{flex-wrap:wrap;padding:15px 18px;gap:8px 12px}
+    .cert-name{flex-basis:100%}
+  }
+
+  /* works */
+  .works-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.works-grid{grid-template-columns:1fr}}
+  .work{
+    display:flex;flex-direction:column;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;
+  }
+  .work.featured{grid-column:1 / -1;border-color:var(--accent);background:linear-gradient(180deg,var(--accent-soft),var(--surface) 55%)}
+  .work-platform{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+    letter-spacing:.16em;color:var(--accent-ink);text-transform:uppercase;margin-bottom:12px;
+  }
+  .work h3{margin:0 0 10px;font-size:17.5px;font-weight:700;line-height:1.6}
+  .work p{margin:0 0 20px;color:var(--ink-2);font-size:14.5px;line-height:1.85;flex:1}
+  .work-link{
+    align-self:flex-start;
+    display:inline-flex;align-items:center;gap:8px;
+    text-decoration:none;font-size:14px;font-weight:600;
+    color:var(--navy);border:1px solid var(--line);
+    background:var(--surface);border-radius:999px;
+    padding:9px 20px;min-height:40px;
+    transition:border-color .15s,background .15s;
+  }
+  .work-link:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .work-link .arrow{font-family:"IBM Plex Mono",monospace;color:var(--accent-ink)}
+
+  /* contact */
+  .contact-rows{display:grid;gap:14px}
+  .contact-row{
+    display:flex;align-items:center;gap:18px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 26px;
+    text-decoration:none;min-height:64px;
+    transition:border-color .15s;
+  }
+  .contact-row:hover{border-color:var(--accent)}
+  .contact-name{font-weight:700;font-size:16.5px;flex:none;min-width:96px}
+  .contact-url{
+    flex:1;color:var(--muted);font-size:13.5px;
+    font-family:"IBM Plex Mono",monospace;
+    overflow-wrap:anywhere;line-height:1.6;
+  }
+  .contact-row .arrow{font-family:"IBM Plex Mono",monospace;color:var(--accent-ink);flex:none}
+  @media (max-width:560px){
+    .contact-row{flex-wrap:wrap;gap:4px 14px;padding:16px 20px}
+    .contact-url{flex-basis:100%}
+  }
+
+  footer{
+    margin-top:80px;border-top:1px solid var(--line);
+    padding:26px 0 calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    text-align:center;color:var(--muted);font-size:13px;
+    font-family:"IBM Plex Mono",monospace;letter-spacing:.08em;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <nav class="topnav" aria-label="Sections">
+      <a href="#experience" data-i18n="navExp">経験</a>
+      <a href="#judgment" data-i18n="navJudge">AI活用の判断力</a>
+      <a href="#certifications" data-i18n="navCert">資格</a>
+      <a href="#works" data-i18n="navWorks">作品・発信</a>
+      <a href="#contact" data-i18n="navContact">連絡先</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / 言語">
+      <button type="button" id="btn-jp" aria-pressed="true">JP</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="hero-role" data-i18n="heroRole">AWSクラウドエンジニア｜東京</p>
+    <h1><span data-i18n="heroName">リン シー</span><span class="latin" id="hero-latin">LIN HSI</span></h1>
+    <p class="hero-tagline" data-i18n="heroTagline">設計・構築からテストまでを一貫して担い、AI活用の<strong>「判断」</strong>まで責任を持つクラウドエンジニア</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value" data-i18n="stat1v">100<span class="unit">名以上</span></div>
+        <div class="stat-label" data-i18n="stat1l">全体規模のプロジェクト経験</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" data-i18n="stat2v">3<span class="unit">冠</span></div>
+        <div class="stat-label" data-i18n="stat2l">AWS認定取得</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">N1 · 785</div>
+        <div class="stat-label" data-i18n="stat3l">JLPT / TOEIC</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" data-i18n="stat4v">3<span class="unit">言語</span></div>
+        <div class="stat-label" data-i18n="stat4l">日・英・中 対応</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-no">01</span>
+      <div>
+        <h2 data-i18n="expTitle">経験ハイライト</h2>
+        <p class="section-sub mono" data-i18n="subExp">Experience Highlights</p>
+      </div>
+    </div>
+
+    <div class="exp-grid">
+      <article class="card">
+        <div class="card-no">EXP — 01</div>
+        <h3 data-i18n="exp1t">大規模システムの一貫開発とガバナンス設計</h3>
+        <p data-i18n="exp1b">消費者金融系の大規模システム（全体100名以上）で、インフラ／アプリケーションの基本設計・詳細設計から製造、単体・結合・システムテストまで一貫開発。複数AWSアカウントのガバナンス設計（IAM、S3、Lambda、DynamoDB、KMS、Secrets Manager、Security Group等のパラメータ設計）を担当。</p>
+        <div class="card-tags"><span>IAM</span><span>S3</span><span>Lambda</span><span>DynamoDB</span><span>KMS</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-no">EXP — 02</div>
+        <h3 data-i18n="exp2t">テスト自動実施機能のアーキテクチャ構築</h3>
+        <p data-i18n="exp2b">テスト自動実施機能の構築：Step Functions／Lambda／Redshift／S3／API／CloudWatchを用いた環境複製とテスト機能全体のアーキテクチャ設計。既存CI/CD（CodePipeline／CodeBuild）を活用した自動化構築と本番データ複製・分析。</p>
+        <div class="card-tags"><span>Step Functions</span><span>Redshift</span><span>CloudWatch</span><span>CodePipeline</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-no">EXP — 03</div>
+        <h3 data-i18n="exp3t">方式改善の提案と標準化</h3>
+        <p data-i18n="exp3b">方式改善の提案実績：RedshiftクロスアカウントコピーをLambda経由方式からUNLOAD方式へ変更する提案が採用。Lambdaログ出力形式（JSONでID:{level, text}管理）を設計し、チーム内外の標準として展開。</p>
+        <div class="card-tags"><span>Redshift UNLOAD</span><span>JSON logging</span><span>Standardization</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-no">EXP — 04</div>
+        <h3 data-i18n="exp4t">多国間プロジェクトのブリッジSE／QAリード</h3>
+        <p data-i18n="exp4b">全体300名以上の多国間プロジェクトでブリッジSE／QAリード：日本側（Azure検証環境）とインド開発チーム（AWS開発基盤）の二拠点体制で、仕様調整・テスト・障害管理・合意形成を担当。通信系案件での中国語ブリッジ経験も。</p>
+        <div class="card-tags"><span>Bridge SE</span><span>QA Lead</span><span>Azure</span><span>AWS</span></div>
+      </article>
+    </div>
+
+    <div class="stack">
+      <div class="stack-row">
+        <div class="stack-label">AWS</div>
+        <div class="chips">
+          <span class="chip">IAM</span><span class="chip">S3</span><span class="chip">Lambda</span>
+          <span class="chip">DynamoDB</span><span class="chip">Redshift</span><span class="chip">EventBridge</span>
+          <span class="chip">Step Functions</span><span class="chip">ECS</span><span class="chip">KMS</span>
+          <span class="chip">Secrets Manager</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label" data-i18n="stackTools">ツール</div>
+        <div class="chips">
+          <span class="chip">Terraform</span><span class="chip">Python</span>
+          <span class="chip">SQL</span><span class="chip">Jira</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Judgment -->
+  <section id="judgment">
+    <div class="section-head">
+      <span class="section-no">02</span>
+      <div>
+        <h2 data-i18n="judgeTitle">AI活用の判断力</h2>
+        <p class="section-sub mono" data-i18n="subJudge">Engineering Judgment with AI</p>
+      </div>
+    </div>
+
+    <div class="core">
+      <p data-i18n="coreBody">生成AIを設計・開発に日常活用するが、出力はそのまま採用しない。レビュー観点を定め、権限設計と既存環境との整合性を自ら検証してから採用する。</p>
+      <p class="core-quote" data-i18n="coreQuote">「何を残し、何を削り、何を出せるか」の判断こそが価値。</p>
+    </div>
+
+    <div class="judge-list">
+      <article class="judge">
+        <div class="judge-no">01</div>
+        <div>
+          <h3 data-i18n="judge1t">権限設計の教訓</h3>
+          <p data-i18n="judge1b">S3バケットポリシーのexplicit Denyは全てのAllowに優先し、条件を誤ると管理側まで締め出される。複数アカウントのパラメータシート全体を点検し、Deny中心の設計からAllow基盤の設計へ是正する取り組みに参画。</p>
+          <p class="judge-quote" data-i18n="judge1q">「書く前に、誰が締め出されるかを先に問う」</p>
+        </div>
+      </article>
+
+      <article class="judge">
+        <div class="judge-no">02</div>
+        <div>
+          <h3 data-i18n="judge2t">真実の源の照合</h3>
+          <p data-i18n="judge2b">Git（コード）・パラメータシート（設計文書）・AWS実環境の三者照合でドリフトを検出。<code>terraform plan</code>で拾えるのはコードと実体の差分のみで、文書自体の誤りは人間の照合でしか見つからない——不一致ごとに設計意図まで遡って判断する。</p>
+        </div>
+      </article>
+
+      <article class="judge">
+        <div class="judge-no">03</div>
+        <div>
+          <h3 data-i18n="judge3t">設計書の篩選</h3>
+          <p data-i18n="judge3b">AI生成の設計書は膨張しがちで、膨張は品質ではない。重要情報を篩選し、意思決定に必要な粒度まで削ることを設計レビューの基準にしている。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications">
+    <div class="section-head">
+      <span class="section-no">03</span>
+      <div>
+        <h2 data-i18n="certTitle">資格</h2>
+        <p class="section-sub mono" data-i18n="subCert">Certifications</p>
+      </div>
+    </div>
+
+    <div class="cert-list">
+      <div class="cert">
+        <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
+        <div class="cert-date">2025-04</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">AWS Certified AI Practitioner</div>
+        <div class="cert-date">2025-08</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-date">2024-08</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">Microsoft Azure AI Fundamentals (AI-900)</div>
+        <div class="cert-date">2024-09</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">AWS Certified Solutions Architect – Professional
+          <span class="cert-sub" data-i18n="certProSub">取得に向けて学習中、2027-02受験予定</span>
+        </div>
+        <span class="badge" data-i18n="certProBadge">学習中</span>
+      </div>
+      <div class="cert">
+        <div class="cert-name" data-i18n="certJlpt">日本語能力試験 N1</div>
+        <div class="cert-date">2022</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">TOEIC</div>
+        <div class="cert-date">785</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section id="works">
+    <div class="section-head">
+      <span class="section-no">04</span>
+      <div>
+        <h2 data-i18n="worksTitle">作品・発信</h2>
+        <p class="section-sub mono" data-i18n="subWorks">Works &amp; Writing</p>
+      </div>
+    </div>
+
+    <div class="works-grid">
+      <article class="work featured">
+        <div class="work-platform">Gumroad</div>
+        <h3 data-i18n="work1t">AWS SAP-C03 学習資料「刪選法」試吃包（無料5題・解説付き）</h3>
+        <p data-i18n="work1b">SAP-C03対策に「制限詞を先に囲み、選択肢を消す」判断フレームワークを体系化した学習資料。自作の短編動画で1題を実演解説。</p>
+        <a class="work-link" href="https://2914422402763.gumroad.com/l/ctclr" target="_blank" rel="noopener">
+          <span data-i18n="work1link">無料で入手する</span><span class="arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="work">
+        <div class="work-platform">note</div>
+        <h3 data-i18n="work2t">技術連載（日本語）</h3>
+        <p data-i18n="work2b">現場の実務知見を週次で発信。</p>
+        <a class="work-link" href="https://note.com/cecin" target="_blank" rel="noopener">
+          <span data-i18n="visit">開く</span><span class="arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="work">
+        <div class="work-platform">Medium</div>
+        <h3 data-i18n="work3t">技術連載（英語）</h3>
+        <p data-i18n="work3b">クラウド実務の知見を英語で発信。</p>
+        <a class="work-link" href="https://medium.com/@a24805395" target="_blank" rel="noopener">
+          <span data-i18n="visit">開く</span><span class="arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="work">
+        <div class="work-platform">Zenn</div>
+        <h3 data-i18n="work4t">技術記事</h3>
+        <p data-i18n="work4b">技術記事を公開。</p>
+        <a class="work-link" href="https://zenn.dev/cecin" target="_blank" rel="noopener">
+          <span data-i18n="visit">開く</span><span class="arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="work">
+        <div class="work-platform">GitHub</div>
+        <h3>GitHub</h3>
+        <p data-i18n="work5b">コードとプロジェクト。</p>
+        <a class="work-link" href="https://github.com/54OC" target="_blank" rel="noopener">
+          <span data-i18n="visit">開く</span><span class="arrow">↗</span>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-head">
+      <span class="section-no">05</span>
+      <div>
+        <h2 data-i18n="contactTitle">連絡先</h2>
+        <p class="section-sub mono" data-i18n="subContact">Contact</p>
+      </div>
+    </div>
+
+    <div class="contact-rows">
+      <a class="contact-row" href="https://www.linkedin.com/in/hsi-lin-97006a201" target="_blank" rel="noopener">
+        <span class="contact-name">LinkedIn</span>
+        <span class="contact-url">linkedin.com/in/hsi-lin-97006a201</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="contact-row" href="https://github.com/54OC" target="_blank" rel="noopener">
+        <span class="contact-name">GitHub</span>
+        <span class="contact-url">github.com/54OC</span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 LIN HSI</footer>
+
+<script>
+var I18N = {
+  navExp:     { jp: "経験", en: "Experience" },
+  navJudge:   { jp: "AI活用の判断力", en: "Judgment with AI" },
+  navCert:    { jp: "資格", en: "Certifications" },
+  navWorks:   { jp: "作品・発信", en: "Works & Writing" },
+  navContact: { jp: "連絡先", en: "Contact" },
+
+  heroRole:   { jp: "AWSクラウドエンジニア｜東京", en: "AWS Cloud Engineer | Tokyo" },
+  heroName:   { jp: "リン シー", en: "LIN HSI" },
+  heroTagline:{
+    jp: "設計・構築からテストまでを一貫して担い、AI活用の<strong>「判断」</strong>まで責任を持つクラウドエンジニア",
+    en: "Cloud Engineer (AWS) based in Tokyo — end-to-end design, build, and test, with accountable <strong>judgment</strong> on AI-assisted engineering."
+  },
+  stat1v: { jp: '100<span class="unit">名以上</span>', en: '100<span class="unit">+</span>' },
+  stat1l: { jp: "全体規模のプロジェクト経験", en: "Members overall — large-scale project experience" },
+  stat2v: { jp: '3<span class="unit">冠</span>', en: "3" },
+  stat2l: { jp: "AWS認定取得", en: "AWS certifications" },
+  stat3l: { jp: "JLPT / TOEIC", en: "JLPT / TOEIC" },
+  stat4v: { jp: '3<span class="unit">言語</span>', en: "3" },
+  stat4l: { jp: "日・英・中 対応", en: "Languages — Japanese / English / Chinese" },
+
+  expTitle: { jp: "経験ハイライト", en: "Experience Highlights" },
+  exp1t: { jp: "大規模システムの一貫開発とガバナンス設計",
+           en: "End-to-end development & governance on a large-scale system" },
+  exp1b: { jp: "消費者金融系の大規模システム（全体100名以上）で、インフラ／アプリケーションの基本設計・詳細設計から製造、単体・結合・システムテストまで一貫開発。複数AWSアカウントのガバナンス設計（IAM、S3、Lambda、DynamoDB、KMS、Secrets Manager、Security Group等のパラメータ設計）を担当。",
+           en: "End-to-end delivery on a large-scale consumer-finance system (100+ members overall) — from infrastructure and application design (basic and detailed) through build, unit, integration, and system testing. Responsible for multi-account AWS governance design, including parameter design for IAM, S3, Lambda, DynamoDB, KMS, Secrets Manager, and Security Groups." },
+  exp2t: { jp: "テスト自動実施機能のアーキテクチャ構築",
+           en: "Architecture for automated test execution" },
+  exp2b: { jp: "テスト自動実施機能の構築：Step Functions／Lambda／Redshift／S3／API／CloudWatchを用いた環境複製とテスト機能全体のアーキテクチャ設計。既存CI/CD（CodePipeline／CodeBuild）を活用した自動化構築と本番データ複製・分析。",
+           en: "Built automated test-execution capability: designed the overall architecture for environment replication and testing using Step Functions, Lambda, Redshift, S3, APIs, and CloudWatch. Leveraged existing CI/CD (CodePipeline / CodeBuild) for automated builds and production-data replication and analysis." },
+  exp3t: { jp: "方式改善の提案と標準化",
+           en: "Design improvements adopted & standardized" },
+  exp3b: { jp: "方式改善の提案実績：RedshiftクロスアカウントコピーをLambda経由方式からUNLOAD方式へ変更する提案が採用。Lambdaログ出力形式（JSONでID:{level, text}管理）を設計し、チーム内外の標準として展開。",
+           en: "Proposed and landed a design change for Redshift cross-account copy — from a Lambda-mediated approach to UNLOAD. Designed a Lambda log format (JSON, managed as ID:{level, text}) and rolled it out as a standard within and beyond the team." },
+  exp4t: { jp: "多国間プロジェクトのブリッジSE／QAリード",
+           en: "Bridge SE / QA lead on a multinational project" },
+  exp4b: { jp: "全体300名以上の多国間プロジェクトでブリッジSE／QAリード：日本側（Azure検証環境）とインド開発チーム（AWS開発基盤）の二拠点体制で、仕様調整・テスト・障害管理・合意形成を担当。通信系案件での中国語ブリッジ経験も。",
+           en: "Bridge SE / QA lead on a multinational project of 300+ members overall, working across two sites — the Japan side (Azure verification environment) and a development team in India (AWS platform) — owning specification alignment, testing, defect management, and consensus building. Also experienced as a Chinese-language bridge on a telecommunications project." },
+  stackTools: { jp: "ツール", en: "Tools" },
+
+  judgeTitle: { jp: "AI活用の判断力", en: "Engineering Judgment with AI" },
+  coreBody: { jp: "生成AIを設計・開発に日常活用するが、出力はそのまま採用しない。レビュー観点を定め、権限設計と既存環境との整合性を自ら検証してから採用する。",
+              en: "I use generative AI daily in design and development — but never adopt its output as-is. I define review criteria and verify permission design and consistency with the existing environment myself before anything is accepted." },
+  coreQuote: { jp: "「何を残し、何を削り、何を出せるか」の判断こそが価値。",
+               en: "The value is in the judgment: what to keep, what to cut, and what is safe to ship." },
+  judge1t: { jp: "権限設計の教訓", en: "Lesson in permission design" },
+  judge1b: { jp: "S3バケットポリシーのexplicit Denyは全てのAllowに優先し、条件を誤ると管理側まで締め出される。複数アカウントのパラメータシート全体を点検し、Deny中心の設計からAllow基盤の設計へ是正する取り組みに参画。",
+             en: "An explicit Deny in an S3 bucket policy overrides every Allow — get the condition wrong and even administrators lock themselves out. I took part in auditing parameter sheets across multiple accounts and correcting the design from Deny-centric to Allow-based." },
+  judge1q: { jp: "「書く前に、誰が締め出されるかを先に問う」",
+             en: "“Before writing a policy, ask who gets locked out.”" },
+  judge2t: { jp: "真実の源の照合", en: "Reconciling sources of truth" },
+  judge2b: { jp: "Git（コード）・パラメータシート（設計文書）・AWS実環境の三者照合でドリフトを検出。<code>terraform plan</code>で拾えるのはコードと実体の差分のみで、文書自体の誤りは人間の照合でしか見つからない——不一致ごとに設計意図まで遡って判断する。",
+             en: "I detect drift by reconciling three sources of truth: Git (code), parameter sheets (design documents), and the live AWS environment. <code>terraform plan</code> only surfaces code-vs-reality differences; errors in the documents themselves are found only by human reconciliation — tracing each mismatch back to the design intent before deciding." },
+  judge3t: { jp: "設計書の篩選", en: "Filtering design documents" },
+  judge3b: { jp: "AI生成の設計書は膨張しがちで、膨張は品質ではない。重要情報を篩選し、意思決定に必要な粒度まで削ることを設計レビューの基準にしている。",
+             en: "AI-generated design documents tend to bloat, and bloat is not quality. My review standard is to filter for what matters and cut down to the granularity decisions actually need." },
+
+  certTitle: { jp: "資格", en: "Certifications" },
+  certProSub: { jp: "取得に向けて学習中、2027-02受験予定", en: "In progress — exam scheduled for February 2027" },
+  certProBadge: { jp: "学習中", en: "In progress" },
+  certJlpt: { jp: "日本語能力試験 N1", en: "Japanese-Language Proficiency Test N1" },
+
+  worksTitle: { jp: "作品・発信", en: "Works & Writing" },
+  work1t: { jp: "AWS SAP-C03 学習資料「刪選法」試吃包（無料5題・解説付き）",
+            en: "AWS SAP-C03 Study Pack — “Elimination Method” Free Sample (5 questions with explanations)" },
+  work1b: { jp: "SAP-C03対策に「制限詞を先に囲み、選択肢を消す」判断フレームワークを体系化した学習資料。自作の短編動画で1題を実演解説。",
+            en: "A study pack that systematizes a judgment framework for SAP-C03: circle the constraint words first, then eliminate the options. Includes a self-produced short video walking through one question." },
+  work1link: { jp: "無料で入手する", en: "Get it free" },
+  work2t: { jp: "技術連載（日本語）", en: "Technical Writing (Japanese)" },
+  work2b: { jp: "現場の実務知見を週次で発信。", en: "Weekly notes from hands-on cloud engineering practice, in Japanese." },
+  work3t: { jp: "技術連載（英語）", en: "Technical Writing (English)" },
+  work3b: { jp: "クラウド実務の知見を英語で発信。", en: "Cloud engineering practice and lessons, published in English." },
+  work4t: { jp: "技術記事", en: "Technical Articles" },
+  work4b: { jp: "技術記事を公開。", en: "Published technical articles." },
+  work5b: { jp: "コードとプロジェクト。", en: "Code and projects." },
+  visit: { jp: "開く", en: "Visit" },
+
+  contactTitle: { jp: "連絡先", en: "Contact" },
+
+  subExp:     { jp: "Experience Highlights", en: "経験ハイライト" },
+  subJudge:   { jp: "Engineering Judgment with AI", en: "AI活用の判断力" },
+  subCert:    { jp: "Certifications", en: "資格" },
+  subWorks:   { jp: "Works & Writing", en: "作品・発信" },
+  subContact: { jp: "Contact", en: "連絡先" }
+};
+
+function setLang(lang) {
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < nodes.length; i++) {
+    var key = nodes[i].getAttribute("data-i18n");
+    if (I18N[key] && I18N[key][lang]) nodes[i].innerHTML = I18N[key][lang];
+  }
+  document.documentElement.lang = (lang === "jp") ? "ja" : "en";
+  document.title = (lang === "jp")
+    ? "リン シー（LIN HSI）— AWSクラウドエンジニア"
+    : "LIN HSI — AWS Cloud Engineer";
+  document.getElementById("hero-latin").style.display = (lang === "en") ? "none" : "";
+  document.getElementById("btn-jp").setAttribute("aria-pressed", lang === "jp" ? "true" : "false");
+  document.getElementById("btn-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+}
+
+document.getElementById("btn-jp").addEventListener("click", function () { setLang("jp"); });
+document.getElementById("btn-en").addEventListener("click", function () { setLang("en"); });
+</script>
+</body>
+</html>
