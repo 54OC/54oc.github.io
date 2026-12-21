@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>リン シー（LIN HSI）— AWSクラウドエンジニア</title>
-<meta name="description" content="AWSクラウドエンジニア リン シー（LIN HSI）のポートフォリオ。設計・構築からテストまで一貫対応、AI活用の判断まで責任を持つ。">
+<meta name="description" content="AWSクラウドエンジニア リン シー（LIN HSI）のポートフォリオ。アプリケーションの設計・開発からテストまで一貫して担い、インフラ構築もTerraformで行う。AI活用の判断まで責任を持つ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -358,7 +358,7 @@
   <div class="hero">
     <p class="hero-role" data-i18n="heroRole">AWSクラウドエンジニア｜東京</p>
     <h1><span data-i18n="heroName">リン シー</span><span class="latin" id="hero-latin">LIN HSI</span></h1>
-    <p class="hero-tagline" data-i18n="heroTagline">設計・構築からテストまでを一貫して担い、AI活用の<strong>「判断」</strong>まで責任を持つクラウドエンジニア</p>
+    <p class="hero-tagline" data-i18n="heroTagline">アプリケーションの設計・開発からテストまで一貫して担い、インフラ構築も Terraform で行う。AI活用の<strong>「判断」</strong>まで責任を持つクラウドエンジニア</p>
 
     <div class="stats">
       <div class="stat">
@@ -394,7 +394,7 @@
       <article class="card">
         <div class="card-no">EXP — 01</div>
         <h3 data-i18n="exp1t">大規模システムの一貫開発とガバナンス設計</h3>
-        <p data-i18n="exp1b">消費者金融系の大規模システム（全体100名以上）で、インフラ／アプリケーションの基本設計・詳細設計から製造、単体・結合・システムテストまで一貫開発。複数AWSアカウントのガバナンス設計（IAM、S3、Lambda、DynamoDB、KMS、Secrets Manager、Security Group等のパラメータ設計）を担当。</p>
+        <p data-i18n="exp1b">消費者金融系の大規模システム（全体100名以上）で、アプリケーション寄りの担当として、アプリの基本設計・詳細設計から製造、単体・結合・システムテストまで一貫開発。インフラ構築は Terraform で実施。複数AWSアカウントのガバナンス設計（IAM、S3、Lambda、DynamoDB、KMS、Secrets Manager、Security Group等のパラメータ設計）を担当。</p>
         <div class="card-tags"><span>IAM</span><span>S3</span><span>Lambda</span><span>DynamoDB</span><span>KMS</span></div>
       </article>
 
@@ -634,8 +634,8 @@ var I18N = {
   heroRole:   { jp: "AWSクラウドエンジニア｜東京", en: "AWS Cloud Engineer | Tokyo" },
   heroName:   { jp: "リン シー", en: "LIN HSI" },
   heroTagline:{
-    jp: "設計・構築からテストまでを一貫して担い、AI活用の<strong>「判断」</strong>まで責任を持つクラウドエンジニア",
-    en: "Cloud Engineer (AWS) based in Tokyo — end-to-end design, build, and test, with accountable <strong>judgment</strong> on AI-assisted engineering."
+    jp: "アプリケーションの設計・開発からテストまで一貫して担い、インフラ構築も Terraform で行う。AI活用の<strong>「判断」</strong>まで責任を持つクラウドエンジニア",
+    en: "Cloud Engineer (AWS) based in Tokyo — application design and development through testing, with infrastructure built in Terraform, and accountable <strong>judgment</strong> on AI-assisted engineering."
   },
   stat1v: { jp: '100<span class="unit">名以上</span>', en: '100<span class="unit">+</span>' },
   stat1l: { jp: "全体規模のプロジェクト経験", en: "Members overall — large-scale project experience" },
@@ -648,8 +648,8 @@ var I18N = {
   expTitle: { jp: "経験ハイライト", en: "Experience Highlights" },
   exp1t: { jp: "大規模システムの一貫開発とガバナンス設計",
            en: "End-to-end development & governance on a large-scale system" },
-  exp1b: { jp: "消費者金融系の大規模システム（全体100名以上）で、インフラ／アプリケーションの基本設計・詳細設計から製造、単体・結合・システムテストまで一貫開発。複数AWSアカウントのガバナンス設計（IAM、S3、Lambda、DynamoDB、KMS、Secrets Manager、Security Group等のパラメータ設計）を担当。",
-           en: "End-to-end delivery on a large-scale consumer-finance system (100+ members overall) — from infrastructure and application design (basic and detailed) through build, unit, integration, and system testing. Responsible for multi-account AWS governance design, including parameter design for IAM, S3, Lambda, DynamoDB, KMS, Secrets Manager, and Security Groups." },
+  exp1b: { jp: "消費者金融系の大規模システム（全体100名以上）で、アプリケーション寄りの担当として、アプリの基本設計・詳細設計から製造、単体・結合・システムテストまで一貫開発。インフラ構築は Terraform で実施。複数AWSアカウントのガバナンス設計（IAM、S3、Lambda、DynamoDB、KMS、Secrets Manager、Security Group等のパラメータ設計）を担当。",
+           en: "End-to-end delivery on a large-scale consumer-finance system (100+ members overall) in an application-focused role — from application design (basic and detailed) through build, unit, integration, and system testing, with infrastructure built in Terraform. Responsible for multi-account AWS governance design, including parameter design for IAM, S3, Lambda, DynamoDB, KMS, Secrets Manager, and Security Groups." },
   exp2t: { jp: "テスト自動実施機能のアーキテクチャ構築",
            en: "Architecture for automated test execution" },
   exp2b: { jp: "テスト自動実施機能の構築：Step Functions／Lambda／Redshift／S3／API／CloudWatchを用いた環境複製とテスト機能全体のアーキテクチャ設計。既存CI/CD（CodePipeline／CodeBuild）を活用した自動化構築と本番データ複製・分析。",
