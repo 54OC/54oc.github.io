@@ -468,7 +468,7 @@
       <article class="judge">
         <div class="judge-no">02</div>
         <div>
-          <h3 data-i18n="judge2t">真実の源の照合</h3>
+          <h3 data-i18n="judge2t">情報源の照合</h3>
           <p data-i18n="judge2b">Git（コード）・パラメータシート（設計文書）・AWS実環境の三者照合でドリフトを検出。<code>terraform plan</code>で拾えるのはコードと実体の差分のみで、文書自体の誤りは人間の照合でしか見つからない——不一致ごとに設計意図まで遡って判断する。</p>
         </div>
       </article>
@@ -476,8 +476,8 @@
       <article class="judge">
         <div class="judge-no">03</div>
         <div>
-          <h3 data-i18n="judge3t">設計書の篩選</h3>
-          <p data-i18n="judge3b">AI生成の設計書は膨張しがちで、膨張は品質ではない。重要情報を篩選し、意思決定に必要な粒度まで削ることを設計レビューの基準にしている。</p>
+          <h3 data-i18n="judge3t">設計書の選別</h3>
+          <p data-i18n="judge3b">AI生成の設計書は膨張しがちで、膨張は品質ではない。重要情報を選別し、意思決定に必要な粒度まで削ることを設計レビューの基準にしている。</p>
         </div>
       </article>
     </div>
@@ -549,8 +549,8 @@
 
       <article class="work featured">
         <div class="work-platform">Gumroad</div>
-        <h3 data-i18n="work1t">AWS SAP-C03 学習資料「刪選法」試吃包（無料5題・解説付き）</h3>
-        <p data-i18n="work1b">SAP-C03対策に「制限詞を先に囲み、選択肢を消す」判断フレームワークを体系化した学習資料。自作の短編動画で1題を実演解説。</p>
+        <h3 data-i18n="work1t">AWS SAP-C03 学習資料「消去法」サンプル版（無料5問・解説付き）</h3>
+        <p data-i18n="work1b">SAP-C03対策に「制約条件を先に囲み、選択肢を消す」判断フレームワークを体系化した学習資料。自作のショート動画で1問を実演解説。資料本文は繁体字中文。</p>
         <a class="work-link" href="https://2914422402763.gumroad.com/l/ctclr" target="_blank" rel="noopener">
           <span data-i18n="work1link">無料で入手する</span><span class="arrow">↗</span>
         </a>
@@ -674,11 +674,11 @@ var I18N = {
              en: "An explicit Deny in an S3 bucket policy overrides every Allow — get the condition wrong and even administrators lock themselves out. I took part in auditing parameter sheets across multiple accounts and correcting the design from Deny-centric to Allow-based." },
   judge1q: { jp: "「書く前に、誰が締め出されるかを先に問う」",
              en: "“Before writing a policy, ask who gets locked out.”" },
-  judge2t: { jp: "真実の源の照合", en: "Reconciling sources of truth" },
+  judge2t: { jp: "情報源の照合", en: "Reconciling sources of truth" },
   judge2b: { jp: "Git（コード）・パラメータシート（設計文書）・AWS実環境の三者照合でドリフトを検出。<code>terraform plan</code>で拾えるのはコードと実体の差分のみで、文書自体の誤りは人間の照合でしか見つからない——不一致ごとに設計意図まで遡って判断する。",
              en: "I detect drift by reconciling three sources of truth: Git (code), parameter sheets (design documents), and the live AWS environment. <code>terraform plan</code> only surfaces code-vs-reality differences; errors in the documents themselves are found only by human reconciliation — tracing each mismatch back to the design intent before deciding." },
-  judge3t: { jp: "設計書の篩選", en: "Filtering design documents" },
-  judge3b: { jp: "AI生成の設計書は膨張しがちで、膨張は品質ではない。重要情報を篩選し、意思決定に必要な粒度まで削ることを設計レビューの基準にしている。",
+  judge3t: { jp: "設計書の選別", en: "Filtering design documents" },
+  judge3b: { jp: "AI生成の設計書は膨張しがちで、膨張は品質ではない。重要情報を選別し、意思決定に必要な粒度まで削ることを設計レビューの基準にしている。",
              en: "AI-generated design documents tend to bloat, and bloat is not quality. My review standard is to filter for what matters and cut down to the granularity decisions actually need." },
 
   certTitle: { jp: "資格", en: "Certifications" },
@@ -691,10 +691,10 @@ var I18N = {
   work0b: { jp: "公開情報に基づく汎用アーキテクチャ設計例5点と、それぞれの設計判断。単一リージョンAI、マルチアカウントガバナンス、環境複製など。",
             en: "Five generic architecture design examples based on public AWS guidance, each with its design judgment — single-region AI, multi-account governance, environment replication, and more." },
   work0link: { jp: "設計図を見る", en: "View diagrams" },
-  work1t: { jp: "AWS SAP-C03 学習資料「刪選法」試吃包（無料5題・解説付き）",
+  work1t: { jp: "AWS SAP-C03 学習資料「消去法」サンプル版（無料5問・解説付き）",
             en: "AWS SAP-C03 Study Pack — “Elimination Method” Free Sample (5 questions with explanations)" },
-  work1b: { jp: "SAP-C03対策に「制限詞を先に囲み、選択肢を消す」判断フレームワークを体系化した学習資料。自作の短編動画で1題を実演解説。",
-            en: "A study pack that systematizes a judgment framework for SAP-C03: circle the constraint words first, then eliminate the options. Includes a self-produced short video walking through one question." },
+  work1b: { jp: "SAP-C03対策に「制約条件を先に囲み、選択肢を消す」判断フレームワークを体系化した学習資料。自作のショート動画で1問を実演解説。資料本文は繁体字中文。",
+            en: "A study pack that systematizes a judgment framework for SAP-C03: circle the constraint words first, then eliminate the options. Includes a self-produced short video walking through one question. The pack itself is in Traditional Chinese." },
   work1link: { jp: "無料で入手する", en: "Get it free" },
   work2t: { jp: "技術連載（日本語）", en: "Technical Writing (Japanese)" },
   work2b: { jp: "現場の実務知見を週次で発信。", en: "Weekly notes from hands-on cloud engineering practice, in Japanese." },
